@@ -1,34 +1,26 @@
-# thru. map & station packages
+# thru-packs
 
-This repository hosts the downloadable content packages for the
-[thru.](https://github.com/GGValueInc/thru) app: offline map packs and public
-transit station lists. The app fetches them from the `latest` release of this
-repository. Every release carries **all** files, so the newest release is always
-complete.
+Map and station packages for the [thru.](https://github.com/GGValueInc) app.
+Each release holds one flat copy of every package; the app always fetches
+`releases/latest/download/<file>`.
 
-## Files
+## Contents
 
-| Asset | Content |
+| File | Description |
 |---|---|
-| `catalog.json` | Package catalog (read by the app) |
-| `pack-<id>.json` | Map package (roads) for area `<id>` |
-| `pack-<id>.stations.txt` | Transit station list for area `<id>` |
+| `catalog.json` | Package catalog (metadata, versions) |
+| `pack-<id>.json` | Road network package for a region |
+| `pack-<id>.stations.txt` | Public transport stations and lines for a region |
 
 ## Data sources and attribution
 
-- **Map packages** are derived from
-  [OpenStreetMap](https://www.openstreetmap.org/) data, © OpenStreetMap
-  contributors, licensed under the
-  [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
-  The data has been filtered and modified for this app.
-- **Station lists** are derived from the GTFS open data of the respective
-  transit authority, converted and reduced for this app. Current sources:
-  - Verkehrsverbund Großraum Nürnberg (VGN), CC BY 4.0, modified — covers the
-    Franken package area (subway, tram, bus, rail).
-- Areas without a listed source simply have no station list yet.
+- **Stations and timetables**: DELFI-derived feeds by [gtfs.de](https://gtfs.de/de/feeds/),
+  CC BY 4.0. Derived from data by DELFI e.V., modified. Covers the regions
+  package by package: Franken (27,036 stations), Niederbayern (12,641 stations),
+  Schwaben.
+- **Roads and places**: derived from OpenStreetMap data, © OpenStreetMap
+  contributors, ODbL.
+- Line geometries are derived from OpenStreetMap (ODbL).
 
-## Regenerating
-
-The packages are generated from source data with the tools in the app
-repository (`tools/make_release.py`). Updates are published as new releases;
-the `latest/download` URL always serves the most recent complete set.
+The package catalog references the exact version of each file; the app checks
+about once a month for updated timetables.
